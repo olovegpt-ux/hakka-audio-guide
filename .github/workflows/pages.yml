@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'site-bundle.b64'
+      - 'site.zip'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -30,8 +30,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p _site
-          base64 --decode site-bundle.b64 > /tmp/hakka-site.zip
-          unzip -q /tmp/hakka-site.zip -d _site
+          unzip -q site.zip -d _site
           test -f _site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
